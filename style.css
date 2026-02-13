@@ -1,0 +1,88 @@
+/* RESET */
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Cursive','Segoe Script',cursive; }
+body, html { width:100%; height:100%; overflow:hidden; background:#fff0f5; }
+
+/* AMBIENT GLOW */
+#ambientGlow {
+  position:fixed; top:0; left:0; width:100%; height:100%; z-index:0; pointer-events:none;
+  background: radial-gradient(circle at center, rgba(255,182,193,0.2), rgba(255,192,203,0.05));
+  overflow:hidden;
+}
+.pulse-heart {
+  position:absolute; width:30px; height:30px; background: rgba(255,182,193,0.3);
+  clip-path: polygon(50% 0%,100% 35%,80% 100%,50% 75%,20% 100%,0% 35%);
+  opacity:0; animation: pulseHeart 6s ease-in-out infinite;
+}
+@keyframes pulseHeart { 0%,100%{transform:scale(0.8);opacity:0}50%{transform:scale(1.2);opacity:0.4} }
+
+/* PASSWORD PAGE */
+#passwordPage { position:absolute; width:100%; height:100%; display:flex; flex-direction:column;
+  justify-content:center; align-items:center; background: linear-gradient(135deg, #ffe6f0, #f8e6ff); z-index:10; transition:opacity 0.8s ease; }
+#passwordPage.hidden { opacity:0; pointer-events:none; }
+#passwordPage h1 { color:#d8bfd8; font-size:2.5em; margin-bottom:20px; text-align:center; }
+#passwordInput { padding:12px 20px; font-size:1.2em; border-radius:10px; border:2px solid #d8bfd8; outline:none; }
+#passwordButton { margin-top:20px; padding:12px 30px; font-size:1.2em; border-radius:12px; border:none; cursor:pointer;
+  background: linear-gradient(45deg, #ffb6c1, #d8bfd8); color:white; box-shadow:0 0 15px #d8bfd8; transition: transform 0.3s, box-shadow 0.3s; }
+#passwordButton:hover { transform: scale(1.05); box-shadow:0 0 25px #ffa07a; }
+#passwordError { color:#ff6f91; margin-top:15px; font-size:1em; opacity:0; transition:opacity 0.5s; }
+
+/* GREETING PAGE */
+#greetingPage { position:absolute; width:100%; height:100%; display:none; flex-direction:column;
+  justify-content:center; align-items:center; background: linear-gradient(135deg,#ffe6f0,#f8e6ff); color:#d8bfd8; text-align:center; z-index:9; }
+#greetingPage h1 { font-size:3em; margin-bottom:20px; animation: fadeIn 2s ease; }
+#greetingPage p { font-size:1.5em; margin-bottom:30px; animation: fadeIn 2.5s ease; }
+.greetingButtons { display:flex; gap:20px; justify-content:center; }
+.greetingButtons button { padding:12px 30px; font-size:1.5em; border-radius:15px; margin:10px; border:none;
+  cursor:pointer; color:white; background: linear-gradient(45deg, #ffb6c1, #d8bfd8); box-shadow:0 0 20px #d8bfd8; transition: transform 0.3s, box-shadow 0.3s; position:relative; }
+.greetingButtons button:hover { transform:scale(1.1); box-shadow:0 0 30px #ffb6c1; }
+
+/* CURTAINS */
+#curtains { position:absolute; width:100%; height:100%; z-index:11; display:none; flex-direction:row; }
+.curtain { flex:1; background:#d8bfd8; transition: all 1s ease-in-out; }
+.curtain.fold-left { width:0%; }
+.curtain.fold-right { width:0%; }
+
+/* MAIN CONTENT */
+#mainPage { position:absolute; width:100%; height:100%; overflow-y:auto; background:#fff0f5;
+  color:#d8bfd8; padding:20px; text-align:center; font-size:1.2em; opacity:0; transition:opacity 1s ease; }
+#mainPage.visible { opacity:1; }
+
+/* MEDIA */
+.media-container { display:flex; flex-wrap:wrap; justify-content:center; gap:20px; margin-top:30px; }
+.media-item { position:relative; width:300px; height:200px; overflow:hidden; border-radius:20px;
+  border:3px solid #d8bfd8; box-shadow:0 0 15px #ffa07a; opacity:0; transition: box-shadow 0.6s ease; }
+.media-item.fade-in { animation: fadeInSequential 1s ease forwards; animation-fill-mode:forwards; }
+.media-item.heartbeat { animation: heartbeat 1.5s ease-in-out infinite; box-shadow:0 0 25px #ffb6c1; }
+.media-item img, .media-item video { width:100%; height:100%; object-fit:cover; border-radius:20px; }
+
+/* SWEET MESSAGES */
+#sweetMessages { margin-top:30px; font-size:1.3em; color:#d8bfd8; line-height:1.5em; animation: fadeIn 2s ease; text-align:center; }
+
+/* DAYS COUNTER */
+#daysCounter { font-size:1.5em; margin-top:20px; color:#ffb6c1; font-weight:bold; animation: fadeIn 2s ease; }
+
+/* HEARTS & CONFETTI */
+.heart { position:absolute; width:20px; height:20px; background:#ffb6c1; clip-path: polygon(50% 0%,100% 35%,80% 100%,50% 75%,20% 100%,0% 35%);
+opacity:0.7; animation: floatUp linear infinite; }
+.confetti { position:absolute; width:10px; height:10px; opacity:0.8; animation: confettiFall linear infinite; background:#d8bfd8; }
+@keyframes floatUp { 0%{transform:translateY(0) scale(1); opacity:1;} 100%{transform:translateY(-120vh) scale(0.5); opacity:0;} }
+@keyframes confettiFall { 0%{transform:translateY(-10vh) rotate(0deg);} 100%{transform:translateY(110vh) rotate(360deg);} }
+
+/* SHAKE */
+@keyframes shakeAnim { 0%{transform:translateX(0);}25%{transform:translateX(-10px);}50%{transform:translateX(10px);}75%{transform:translateX(-10px);}100%{transform:translateX(0);} }
+.shake { animation: shakeAnim 0.5s; }
+
+/* CUPID ARROWS */
+.cupid-arrow { position:absolute; width:40px; height:5px; background:#ff6f91; border-radius:5px; transform:rotate(45deg); opacity:0.8;
+animation: shootArrow linear forwards; }
+@keyframes shootArrow { 0%{transform:translate(0,0) rotate(45deg);opacity:1;}100%{transform:translate(100vw,-100vh) rotate(45deg);opacity:0;} }
+
+/* FADE-IN */
+@keyframes fadeInSequential { from{opacity:0; transform:translateY(20px);} to{opacity:1; transform:translateY(0);} }
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+@keyframes heartbeat { 0%,100%{transform:scale(1);}25%{transform:scale(1.05);}50%{transform:scale(1.1);}75%{transform:scale(1.05);} }
+
+/* LOVE BUBBLES */
+.bubble { position:absolute; border-radius:50%; background: rgba(255,182,193,0.4); width:15px; height:15px;
+animation: floatBubble linear infinite; }
+@keyframes floatBubble { 0%{transform:translateY(100vh) scale(0.5); opacity:0.6;}50%{opacity:1;}100%{transform:translateY(-20vh) scale(1); opacity:0;} }
